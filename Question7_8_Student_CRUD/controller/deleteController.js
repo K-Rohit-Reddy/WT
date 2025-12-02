@@ -5,13 +5,12 @@ module.exports = {
         res.render('delete', { status: '' });
     },
 
-    deleteStudent: (req, res) => {
-        Student.findOneAndDelete({ id: req.body.rollno }, (error) => {
-            if (error) {
-                res.render('delete', { status: 'Error deleting student' });
-            } else {
-                res.render('delete', { status: 'Student deleted successfully' });
-            }
-        });
+    deleteStudent: async (req, res) => {
+        try {
+            await Student.findOneAndDelete({ id: req.body.rollno });
+            res.render('delete', { status: 'Student deleted successfully' });
+        } catch (error) {
+            res.render('delete', { status: 'Error deleting student' });
+        }
     }
 }

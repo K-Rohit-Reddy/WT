@@ -5,15 +5,14 @@ module.exports = {
         res.render('search', { stuData: [], view: false });
     },
 
-    searchByRollNo: (req, res) => {
-        Student.find({ id: req.body.rollno }, (error, student) => {
-            if (error) {
-                console.log(error);
-                res.render('search', { stuData: [], view: true });
-            } else {
-                console.log(student);
-                res.render('search', { stuData: student, view: true });
-            }
-        });
+    searchByRollNo: async (req, res) => {
+        try {
+            const student = await Student.find({ id: req.body.rollno });
+            console.log(student);
+            res.render('search', { stuData: student, view: true });
+        } catch (error) {
+            console.log(error);
+            res.render('search', { stuData: [], view: true });
+        }
     }
 }
