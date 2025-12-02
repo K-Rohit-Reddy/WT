@@ -1,0 +1,32 @@
+<html>
+    <head>
+        <title>Add Student</title>
+    </head>
+    <body>
+        <h2>Add New Student</h2>
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/page/register">Add new Student</a></li>
+            <li><a href="/page/search">Search for a Student</a></li>
+            <li><a href="/page/update">Update Student details</a></li>
+            <li><a href="/page/delete">Delete Student</a></li>
+        </ul>
+        <hr>
+        <form action="/customer/register" method="POST">
+            <label>Student Name:</label><br>
+            <input type="text" name="name" required><br><br>
+            
+            <label>Student Roll No:</label><br>
+            <input type="text" name="id" required><br><br>
+            
+            <label>Course:</label><br>
+            <input type="text" name="course" required><br><br>
+            
+            <label>Branch:</label><br>
+            <input type="text" name="branch" required><br><br>
+            
+            <button type="submit">Add</button>
+        </form>
+        <h3><%= status %></h3>
+    </body>
+</html>

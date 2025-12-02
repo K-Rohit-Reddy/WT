@@ -1,0 +1,22 @@
+<html>
+    <head>
+        <title>Delete Student</title>
+    </head>
+    <body>
+        <h2>Delete Student</h2>
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/page/register">Add new Student</a></li>
+            <li><a href="/page/search">Search for a Student</a></li>
+            <li><a href="/page/update">Update Student details</a></li>
+            <li><a href="/page/delete">Delete Student</a></li>
+        </ul>
+        <hr>
+        <form action="/customer/delete" method="POST">
+            <label>Enter Roll No to Delete:</label><br>
+            <input type="text" name="rollno" required><br><br>
+            <button type="submit">Delete</button>
+        </form>
+        <h3><%= status %></h3>
+    </body>
+</html>
